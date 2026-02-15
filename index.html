@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Courier Label Generator</title>
+    <!-- External libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <div class="hero-section">
+        <div>
+            <h1>Multi-Courier Label Generator</h1>
+            <p class="tagline">Generate realistic shipping labels for OCR training</p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="app-container">
+        <!-- COURIER SELECTOR TABS -->
+        <div class="courier-selector">
+            <h3>Select Courier</h3>
+            <div class="courier-tabs" id="courierTabs">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- LOCATION CONTROLS -->
+        <div class="location-controls">
+            <h4>Location Settings</h4>
+            <div class="control-group">
+                <label for="barangaySelect">Barangay:</label>
+                <select id="barangaySelect">
+                    <option value="random">Random</option>
+                </select>
+                
+                <label for="districtSelect">District:</label>
+                <select id="districtSelect">
+                    <option value="random">Random</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- GENERATION CONTROLS -->
+        <div class="generation-controls">
+            <div class="button-row">
+                <button id="generateSingle" class="btn btn-primary">
+                    <span class="icon">📄</span>
+                    Generate Single
+                </button>
+                <button id="generateBatch" class="btn btn-secondary">
+                    <span class="icon">📚</span>
+                    Generate Batch (5)
+                </button>
+                <button id="generateCustom" class="btn btn-secondary">
+                    <span class="icon">⚙️</span>
+                    Custom Batch
+                </button>
+            </div>
+            
+            <div class="button-row">
+                <button id="downloadAllImages" class="btn btn-success">
+                    <span class="icon">💾</span>
+                    Download All (PNG + JSON)
+                </button>
+                <button id="downloadAllPDF" class="btn btn-secondary">
+                    <span class="icon">📑</span>
+                    Download PDF
+                </button>
+                <button id="exportDictionaries" class="btn btn-info">
+                    <span class="icon">📊</span>
+                    Export Dictionaries
+                </button>
+                <button id="clearAll" class="btn btn-danger">
+                    <span class="icon">🗑️</span>
+                    Clear All
+                </button>
+            </div>
+        </div>
+
+        <!-- STATS BAR -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">Generated</span>
+                <span class="stat-value" id="totalCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Flash Express</span>
+                <span class="stat-value" id="flashCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Shopee SPX</span>
+                <span class="stat-value" id="spxCount">0</span>
+            </div>
+        </div>
+
+        <!-- LABEL DISPLAY GRID -->
+        <div id="labelGrid" class="label-grid">
+            <!-- Labels rendered here dynamically -->
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- LOADING OVERLAY -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <p>Generating labels...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="core/courier-registry.js"></script>
+    <script src="core/label-engine.js"></script>
+    <script src="core/label-renderer.js"></script>
+    <script src="core/ground-truth-exporter.js"></script>
+    <script src="couriers/flash-express.js"></script>
+    <script src="couriers/shopee-spx.js"></script>
+    <script src="utils/data-generators.js"></script>
+    <script src="utils/dictionary-extractor.js"></script>
+    <script src="utils/barcode-utils.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
